@@ -9,22 +9,22 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://thenuldemel.com/">
 <meta property="og:title" content="Thenul De Mel"><meta property="og:description" content="Thenul De Mel is an electronics engineering student at UTS in Sydney, interested in embedded systems, microelectronics and avionics.">
 <meta property="og:image" content="https://thenuldemel.com/og.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="icon" type="image/svg+xml" href="/logo.svg?v=2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
 <style>
 /* White circuit board: gold copper, orange signal, soft shapes and no outlines. */
 :root{color-scheme:light;--bg:#fff;--ink:#141210;--mute:#6a645b;--soft:#f4f2ee;--gold:#ffc53d;--hot:#e8431f;--hotink:#c4310f}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-stretch:120%;margin:0;letter-spacing:-.025em;line-height:1.03;font-weight:700;text-wrap:balance}
-h2{font-size:clamp(30px,3.6vw,48px)}
-h3{font-size:clamp(24px,2.5vw,34px)}
+h2{font-size:clamp(23px,2.3vw,31px)}
+h3{font-size:clamp(19px,1.6vw,22px)}
 p{margin:0;max-width:58ch;text-wrap:pretty}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--hot);outline-offset:3px}
-.wrap{max-width:1320px;margin:auto;padding-inline:max(5vw,20px)}
-.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border:0;border-radius:99px;background:var(--ink);color:#fff;font:600 17px Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
+.wrap{max-width:1180px;margin:auto;padding-inline:max(5vw,20px)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:0;border-radius:99px;background:var(--ink);color:#fff;font:600 15px Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
 .btn:hover{background:var(--hotink);transform:translateY(-2px)}
 .btn.alt{background:var(--soft);color:var(--ink)}.btn.alt:hover{background:var(--gold)}
 .row{display:flex;flex-wrap:wrap;gap:10px}
@@ -35,32 +35,33 @@ a{color:inherit}
 
 <style>
 header{position:fixed;z-index:9;inset:14px 0 auto}
-nav{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:1240px;margin:auto;width:calc(100% - 28px);padding:6px 8px 6px 10px;border-radius:99px;background:#ffffffd9;backdrop-filter:blur(14px);box-shadow:0 4px 24px #2a20101a}
+nav{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:1100px;margin:auto;width:calc(100% - 28px);padding:6px 8px 6px 10px;border-radius:99px;background:#fffffff2;box-shadow:0 4px 24px #2a20101a}
 nav b{font-stretch:120%;white-space:nowrap}
-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border-radius:99px;text-decoration:none;font-size:16px;font-weight:500}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border-radius:99px;text-decoration:none;font-size:15px;font-weight:500}
 nav a:hover{background:var(--soft)}
 nav div{display:flex}
 nav .logo{padding:0 14px 0 0;gap:11px;font-size:inherit;font-weight:inherit}nav .logo:hover{background:none}
 .logo svg{width:40px;height:40px;flex:none;transition:transform .35s cubic-bezier(.3,1.7,.5,1)}.logo:hover svg{transform:rotate(-8deg) scale(1.1)}
 .sig path{stroke-dasharray:20 200;stroke-dashoffset:21;animation:sig 2.6s infinite cubic-bezier(.5,0,.6,1)}@keyframes sig{0%,12%{stroke-dashoffset:21}58%,100%{stroke-dashoffset:-101}}
-.led{animation:led 2.6s infinite}@keyframes led{0%,50%{fill:#ffc53d}57%,72%{fill:#ff5a30}100%{fill:#ffc53d}}
+.led{animation:led 2.6s infinite}@keyframes led{0%,50%{fill:#141210}57%,72%{fill:#e8431f}100%{fill:#141210}}
 .halo{transform-origin:20px 29.5px;opacity:0;animation:halo 2.6s infinite}@keyframes halo{0%,54%{opacity:0;transform:scale(1)}58%{opacity:.7}85%,100%{opacity:0;transform:scale(2.5)}}
 #prog{position:absolute;left:26px;right:26px;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--hot));transform-origin:left;transform:scaleX(0)}
 @media(max-width:560px){nav .big{display:none}}
 #top{position:relative;height:100svh;min-height:640px;max-height:1000px;overflow:hidden;background:linear-gradient(#fff 30%,#f6f2ea)}
-#board{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#stage,#float,#board,#sigs{position:absolute;inset:0;width:100%;height:100%}#stage,#float{will-change:transform}#float{animation:bob 6s infinite ease-in-out}@keyframes bob{50%{transform:translateY(-9px)}}
+#board{touch-action:pan-y;cursor:grab}#sigs{pointer-events:none}
 #board:active{cursor:grabbing}
 .intro{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;pointer-events:none;padding-top:50px}
 .intro a{pointer-events:auto}
-h1{font-size:clamp(44px,6vw,92px);font-weight:750;max-width:6ch}
-.intro p{font-size:clamp(17px,1.4vw,20px);max-width:31ch;margin:24px 0 28px}
+h1{font-size:clamp(35px,3.9vw,58px);font-weight:750;max-width:6ch}
+.intro p{font-size:clamp(15px,1.15vw,17px);max-width:34ch;margin:16px 0 22px}
 .hint{position:absolute;left:max(5vw,20px,calc((100vw - 1320px)/2 + 5vw));bottom:22px;font-size:15px;color:var(--mute);pointer-events:none}
 @media(max-width:820px){.intro{justify-content:flex-start;padding-top:98px}.intro p{margin:16px 0 20px}.hint{right:0;left:0;text-align:center;bottom:12px}#top{min-height:720px}}
 @media(max-width:460px){nav{padding-left:8px}nav a{padding:0 8px;font-size:15px}nav b{font-size:16px}nav b span{display:none}}
 </style>
-<header><nav aria-label="Main"><a class="logo" href="#top" aria-label="Thenul De Mel, back to top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#141210"/><g fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path stroke="#ffc53d" d="M9 12H16L20 16L24 12H31M20 16V29"/><g class="sig" stroke="#ff5a30"><path pathLength="100" d="M9 12H16L20 16V29"/><path pathLength="100" d="M31 12H24L20 16V29"/></g></g><g fill="#ffc53d"><circle cx="9" cy="12" r="3.3"/><circle cx="31" cy="12" r="3.3"/></g><circle class="halo" cx="20" cy="29.5" r="4" fill="#ff5a30"/><circle class="led" cx="20" cy="29.5" r="4" fill="#ffc53d"/></svg><b>Thenul<span> De Mel</span></b></a><div><a href="#projects">Projects</a><a href="#about">About</a><a href="#edu" class="big">Education</a><a href="#contact">Contact</a></div><i id="prog"></i></nav></header>
+<header><nav aria-label="Main"><a class="logo" href="#top" aria-label="Thenul De Mel, back to top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#ffc53d"/><g fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path stroke="#141210" d="M9 12H16L20 16L24 12H31M20 16V29"/><g class="sig" stroke="#fff"><path pathLength="100" d="M9 12H16L20 16V29"/><path pathLength="100" d="M31 12H24L20 16V29"/></g></g><g fill="#141210"><circle cx="9" cy="12" r="3.3"/><circle cx="31" cy="12" r="3.3"/></g><circle class="halo" cx="20" cy="29.5" r="4" fill="#e8431f"/><circle class="led" cx="20" cy="29.5" r="4" fill="#141210"/></svg><b>Thenul<span> De Mel</span></b></a><div><a href="#projects">Projects</a><a href="#about">About</a><a href="#edu" class="big">Education</a><a href="#contact">Contact</a></div><i id="prog"></i></nav></header>
 <section id="top">
-  <canvas id="board" aria-label="A white circuit board with signals running from the main chip to four LEDs"></canvas>
+  <div id="stage"><div id="float"><canvas id="board" role="img" aria-label="A white circuit board with signals running from the main chip to four LEDs"></canvas><canvas id="sigs" aria-hidden="true"></canvas></div></div>
   <div class="wrap intro">
     <h1>Thenul De Mel</h1>
     <p>I'm an electronics engineering student at UTS in Sydney. I'm into embedded systems, microelectronics and avionics.</p>
@@ -69,14 +70,14 @@ h1{font-size:clamp(44px,6vw,92px);font-weight:750;max-width:6ch}
 </section>
 
 <style>
-.say{padding-block:clamp(72px,10vw,150px)}
-.say p{font-size:clamp(22px,2.6vw,36px);line-height:1.3;font-stretch:110%;font-weight:500;letter-spacing:-.015em;max-width:27em}
+.say{padding-block:clamp(60px,7vw,100px)}
+.say p{font-size:clamp(18px,1.75vw,24px);line-height:1.4;font-stretch:110%;font-weight:500;letter-spacing:-.015em;max-width:27em}
 #projects{padding-bottom:clamp(72px,9vw,130px)}
-.proj{display:grid;gap:clamp(28px,5vw,80px);align-items:center;margin-top:clamp(40px,5vw,72px)}
+.proj{display:grid;gap:clamp(28px,4.5vw,64px);align-items:center;margin-top:clamp(28px,3vw,44px)}
 .a{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
-.b{grid-template-columns:minmax(0,5fr) minmax(0,7fr);margin-top:clamp(80px,10vw,150px)}
-.proj p{margin-top:18px}
-.proj .tag{color:var(--mute);font-size:16px;margin-bottom:22px}
+.b{grid-template-columns:minmax(0,5fr) minmax(0,7fr);margin-top:clamp(64px,7vw,100px)}
+.proj p{margin-top:13px}
+.proj .tag{color:var(--mute);font-size:14px;margin-bottom:22px}
 .calc{background:var(--soft);border-radius:36px;padding:clamp(16px,2.4vw,34px)}
 .calc svg{display:block;width:100%;height:auto}
 .calc text{font:500 15px Archivo,Arial,sans-serif;fill:var(--ink)}
@@ -84,18 +85,18 @@ h1{font-size:clamp(44px,6vw,92px);font-weight:750;max-width:6ch}
 .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
 .in label{font-size:14px;color:var(--mute);background:#fff;border-radius:18px;padding:10px 16px 4px}
 .in label:focus-within{box-shadow:0 0 0 3px var(--hot)}
-.in input{display:block;width:100%;min-height:36px;border:0;outline:0;background:none;padding:0;font:600 20px Archivo,Arial,sans-serif;color:var(--ink)}
+.in input{display:block;width:100%;min-height:36px;border:0;outline:0;background:none;padding:0;font:600 17px Archivo,Arial,sans-serif;color:var(--ink)}
 .in input[aria-invalid=true]{color:var(--hotink)}
 .fr{display:grid;grid-template-columns:5.4em minmax(0,1fr);align-items:center;gap:12px;font-weight:600;margin-top:10px}
 input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot)}
 .res{display:flex;flex-wrap:wrap;gap:0 24px;align-items:baseline;font-variant-numeric:tabular-nums}
-.res strong{font-size:clamp(25px,3.2vw,42px);font-stretch:115%;letter-spacing:-.02em;font-weight:700}
+.res strong{font-size:clamp(21px,2.1vw,28px);font-stretch:115%;letter-spacing:-.02em;font-weight:700}
 .res span{color:var(--mute);font-size:16px}
 .sim{background:var(--soft);border-radius:36px;overflow:hidden}
 .sim canvas{display:block;width:100%;aspect-ratio:300/180;cursor:pointer;touch-action:manipulation}
 .bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:6px 22px 20px;font-weight:600}
 .bar small{display:block;font-size:15px;font-weight:400;color:var(--mute)}
-.sim .btn{min-height:44px;padding:0 18px;font-size:16px}.sim .alt{background:#fff}
+.sim .btn{min-height:44px;padding:0 16px;font-size:15px}.sim .alt{background:#fff}
 @media(max-width:860px){.a,.b{grid-template-columns:minmax(0,1fr)}.b>div:first-child{order:2}.calc,.sim{border-radius:26px}}
 @media(max-width:560px){.calc text{font-size:22px}}
 </style>
@@ -148,7 +149,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot)}
 #bench{background:var(--gold);border-radius:clamp(32px,5vw,72px);padding-block:clamp(56px,7vw,104px)}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,64px);margin-top:clamp(32px,4vw,56px)}
 .three svg{display:block;width:100%;height:auto;margin-bottom:20px}
-.three h3{font-size:clamp(21px,1.8vw,25px)}
+.three h3{font-size:18px}
 .three p{margin-top:12px}
 .beam{animation:b 4s infinite}@keyframes b{0%,60%,100%{opacity:1}68%,86%{opacity:0}}
 .walk{animation:w 4s infinite linear}@keyframes w{0%,45%{transform:translateY(-190px)}100%{transform:translateY(190px)}}
@@ -179,20 +180,20 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot)}
 </div></section>
 
 <style>
-#about{padding-block:clamp(80px,10vw,150px)}
-.me{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:center}
+#about{padding-block:clamp(68px,8vw,110px)}
+.me{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,6vw,96px);align-items:center}
 .me img{display:block;width:100%;height:auto;border-radius:36px}
-.me p{margin-top:18px;font-size:18px}
+.me p{margin-top:14px;font-size:16px}
 .know{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;margin:36px 0 0}
-.know dt{color:var(--mute);font-size:16px}.know dd{margin:0;font-weight:600}
+.know dt{color:var(--mute);font-size:14px}.know dd{margin:0;font-weight:600}
 #certs{padding-bottom:clamp(80px,10vw,140px)}
-#certs h2{font-size:clamp(26px,2.6vw,36px)}
+#certs h2{font-size:clamp(21px,2vw,27px)}
 ul{list-style:none;margin:32px 0 28px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 48px}
-li b{display:block;font-size:18px;font-weight:600;line-height:1.3}li span{color:var(--mute)}
+li b{display:block;font-size:16px;font-weight:600;line-height:1.3}li span{color:var(--mute)}
 footer{background:var(--ink);color:#fff;border-radius:clamp(32px,5vw,72px) clamp(32px,5vw,72px) 0 0;padding-block:clamp(64px,8vw,120px) 36px}
-footer h2{font-size:clamp(40px,6vw,88px)}
-footer p{margin:20px 0 28px;font-size:20px}
-footer .mail{display:inline-block;font-size:clamp(19px,2.4vw,30px);font-weight:600;font-stretch:112%;color:var(--gold);text-underline-offset:7px;text-decoration-thickness:2px;margin-bottom:30px;overflow-wrap:anywhere}
+footer h2{font-size:clamp(29px,3.4vw,46px)}
+footer p{margin:14px 0 20px;font-size:16px}
+footer .mail{display:inline-block;font-size:clamp(17px,1.6vw,21px);font-weight:600;font-stretch:112%;color:var(--gold);text-underline-offset:7px;text-decoration-thickness:2px;margin-bottom:30px;overflow-wrap:anywhere}
 footer .alt{background:#2b2824;color:#fff}footer .alt:hover{color:var(--ink)}
 footer small{display:block;margin-top:64px;font-size:15px;color:#b5aea3}
 @media(max-width:760px){.me,ul{grid-template-columns:minmax(0,1fr)}.me img{max-width:320px;border-radius:26px}}
@@ -215,7 +216,7 @@ footer small{display:block;margin-top:64px;font-size:15px;color:#b5aea3}
 .edu article{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px clamp(24px,4vw,64px)}
 .edu article::before{content:"";position:absolute;left:-52px;top:5px;width:26px;height:26px;border-radius:50%;background:var(--soft);border:7px solid var(--gold)}
 .edu .now::before{border-color:var(--hot)}
-.edu h3{font-size:clamp(21px,1.9vw,26px)}.edu h3+p{margin-top:8px;color:var(--mute)}
+.edu h3{font-size:18px}.edu h3+p{margin-top:8px;color:var(--mute)}
 .edu p+p{margin-top:12px}
 @media(max-width:760px){.edu{padding-left:42px}.edu article{grid-template-columns:minmax(0,1fr)}.edu article::before{left:-42px}}
 </style>
@@ -305,7 +306,7 @@ const draw=()=>{
  g.fillStyle='#e8431f';pill(-10,-6,20,12,3);g.fillStyle='#fff';g.fillRect(-7,-3.5,8,7);
  g.translate(6,0);g.rotate(bot.look);g.fillStyle='#1b1515';g.fillRect(-1,-3.6,3,7.2);g.restore();
 };
-const loop=t=>{const dt=Math.min(t-last,40);last=t;if(run)tick(dt);draw();requestAnimationFrame(loop)};
+const loop=t=>{const dt=Math.min(t-last,40);last=t;if(on){if(run)tick(dt);draw()}requestAnimationFrame(loop)};let on=false;const eye=new IntersectionObserver(e=>on=e[0].isIntersecting);eye.observe(cv);
 const size=()=>{const w=cv.clientWidth*Math.min(devicePixelRatio||1,2);cv.width=w;cv.height=w*H/W;draw()};
 const label=()=>play.textContent=run?'Pause':'Play';
 play.addEventListener('click',()=>{run=!run;label()});
@@ -335,18 +336,19 @@ if(!calm){
 }
 }
 { // 3D circuit board. Units: the board is 16 x 10, x to the right, z towards the viewer.
-const cv=document.getElementById('board'),top_=document.getElementById('top');
+// The 3D board is drawn only when it turns. The signals run on a light 2D canvas on top, so it stays smooth on laptops.
+const cv=document.getElementById('board');
 const start=()=>{
 const T=THREE,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
 R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.12;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1,1,100);
 // Studio light: a soft gradient sky with two bright panels, for reflections in the metal
 const ec=document.createElement('canvas');ec.width=512;ec.height=256;const e=ec.getContext('2d'),gr=e.createLinearGradient(0,0,0,256);
 gr.addColorStop(0,'#fff');gr.addColorStop(.5,'#cfc8bc');gr.addColorStop(1,'#8a8276');e.fillStyle=gr;e.fillRect(0,0,512,256);e.fillStyle='#fff';e.fillRect(60,30,110,60);e.fillRect(330,20,70,80);e.fillStyle='#4a443c';e.fillRect(210,60,60,70);
 const et=new T.CanvasTexture(ec);et.mapping=T.EquirectangularReflectionMapping;et.encoding=T.sRGBEncoding;const pm=new T.PMREMGenerator(R);scene.environment=pm.fromEquirectangular(et).texture;
-const sun=new T.DirectionalLight('#fff4e2',1.5);sun.position.set(-7,14,5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=5;sun.shadow.bias=-.0006;Object.assign(sun.shadow.camera,{left:-12,right:12,top:12,bottom:-12,near:1,far:40});scene.add(sun);
-const pcb=new T.Group();scene.add(pcb);
+const sun=new T.DirectionalLight('#fff4e2',1.5);sun.position.set(-7,14,5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=5;sun.shadow.bias=-.0006;Object.assign(sun.shadow.camera,{left:-12,right:12,top:12,bottom:-12,near:1,far:40});
+const pcb=new T.Group();scene.add(pcb);scene.add(sun);
 const mat=(c,r=.5,m=0,o={})=>new T.MeshStandardMaterial({color:new T.Color(c).convertSRGBToLinear(),roughness:r,metalness:m,envMapIntensity:.75,...o});
 const M={white:mat('#fbfaf7',.42),black:mat('#1d1b1a',.42),steel:mat('#d9d8d5',.24,1),gold:mat('#f0b440',.25,1),hot:mat('#e8431f',.38),dark:mat('#3a3734',.55),tan:mat('#c9a46a',.6)};
 const put=(g,m,x,y,z,p=pcb)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
@@ -370,7 +372,7 @@ put(face,new T.MeshStandardMaterial({map,metalnessMap:mr,roughnessMap:mr,metalne
 // Main chip
 put(slab(3,3,.42,.12),M.black,0,.08,0);const pin=new T.BoxGeometry(.36,.05,.13),pin2=new T.BoxGeometry(.13,.05,.36);
 for(let i=-5;i<=5;i++){for(const s of[-1,1]){put(pin,M.steel,s*1.62,.05,i*.25);put(pin2,M.steel,i*.25,.05,s*1.62)}}
-{const k=document.createElement('canvas');k.width=k.height=512;const g=k.getContext('2d');const w=()=>{g.clearRect(0,0,512,512);g.fillStyle='#f4f2ee';g.textAlign='center';g.font='750 170px Archivo,Arial';g.fillText('TDM',256,300);g.beginPath();g.arc(70,440,20,0,7);g.fill()};w();const t=new T.CanvasTexture(k);t.encoding=T.sRGBEncoding;t.anisotropy=8;document.fonts?.load('750 170px Archivo').then(()=>{w();t.needsUpdate=true}).catch(()=>{});
+{const k=document.createElement('canvas');k.width=k.height=512;const g=k.getContext('2d');const w=()=>{g.clearRect(0,0,512,512);g.fillStyle='#f4f2ee';g.textAlign='center';g.font='750 170px Archivo,Arial';g.fillText('TDM',256,300);g.beginPath();g.arc(70,440,20,0,7);g.fill()};w();const t=new T.CanvasTexture(k);t.encoding=T.sRGBEncoding;t.anisotropy=8;document.fonts?.load('750 170px Archivo').then(()=>{w();t.needsUpdate=true;setTimeout(()=>render(),0)}).catch(()=>{});
  const m=new T.Mesh(new T.PlaneGeometry(2.7,2.7),new T.MeshStandardMaterial({map:t,transparent:true,roughness:.6,polygonOffset:true,polygonOffsetFactor:-1}));m.rotation.x=-Math.PI/2;m.position.set(0,.506,0);pcb.add(m)}
 // Header, USB, capacitors, inductor, crystal, reset button
 put(slab(5.6,.62,.5,.06),M.black,0,0,-4.2);for(let i=0;i<6;i++)put(new T.BoxGeometry(.14,1.35,.14),M.gold,(i-2.5)*.9,.68,-4.2);
@@ -378,41 +380,57 @@ put(slab(1.7,1.9,.66,.28,.08),M.steel,-7.35,.02,-.1);{const o=put(slab(1.3,.36,.
 for(const[x,z,r,h]of[[-5.8,2.5,.72,1.7],[-3.9,3.5,.5,1.2]]){put(slab(r*2.1,r*2.1,.18,.12),M.black,x,0,z);put(cyl(r,h),M.steel,x,.14,z);const b=put(new T.CylinderGeometry(r*1.004,r*1.004,h*.94,24,1,true,.3,1.1),M.hot,x,.14+h/2,z);b.castShadow=false}
 put(slab(1.7,1.7,.8,.3,.12),M.dark,-5.4,.02,-2.6);put(cyl(.46,.06),M.tan,-5.4,.8,-2.6);
 put(slab(1.25,.62,.36,.26,.08),M.steel,-.75,.02,3.1);
-put(slab(1.15,1.15,.34,.1),M.steel,2.7,0,3.3);const key=put(cyl(.34,.3),M.hot,2.7,.3,3.3);
+put(slab(1.15,1.15,.34,.1),M.steel,2.7,0,3.3);put(cyl(.34,.3),M.hot,2.7,.3,3.3);
 for(const[x,z]of[[4.9,-2.2],[4.9,-1],[4.9,.2],[4.9,1.4],[-3.4,-2.9],[-3.4,-3.6],[4.8,3.9]]){put(slab(.5,.3,.16,.03,.02),M.black,x,.01,z);for(const s of[-1,1])put(slab(.15,.32,.18,.03,.02),M.steel,x+s*.27,.01,z)}
 put(slab(1.5,.95,.4,.08),M.black,5.6,.06,3.15);for(let i=0;i<4;i++)for(const s of[-1,1])put(pin2,M.steel,5.05+i*.36,.04,3.15+s*.55);
 // LEDs
 const cols=['#ff3b1f','#ffae00','#19c06a','#2f7bff'],bulbs=cols.map((c,i)=>{const z=led[i][3]?led[i][3][1]:led[i][1][1],col=new T.Color(c).convertSRGBToLinear();
- const m=new T.MeshStandardMaterial({color:col.clone().lerp(new T.Color('#fff'),.06),emissive:col,emissiveIntensity:0,roughness:.18,transparent:true,opacity:.93});
+ const m=new T.MeshStandardMaterial({color:col.clone().lerp(new T.Color('#fff'),.06),emissive:col,emissiveIntensity:.22,roughness:.18,transparent:true,opacity:.93});
  put(cyl(.4,.12),M.white,5.95,0,z);put(cyl(.32,.42),m,5.95,.1,z);put(new T.SphereGeometry(.32,24,12,0,7,0,Math.PI/2),m,5.95,.52,z);
- const gk=document.createElement('canvas');gk.width=gk.height=128;const g=gk.getContext('2d'),q=g.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,c+'cc');q.addColorStop(.4,c+'44');q.addColorStop(1,c+'00');g.fillStyle=q;g.fillRect(0,0,128,128);const t=new T.CanvasTexture(gk);t.encoding=T.sRGBEncoding;
- const h=new T.Mesh(new T.PlaneGeometry(3,3),new T.MeshBasicMaterial({map:t,transparent:true,opacity:0,depthWrite:false,toneMapped:false}));h.rotation.x=-Math.PI/2;h.position.set(5.95,.02+i*.002,z);pcb.add(h);return{m,h,v:0}});
+ const gk=document.createElement('canvas');gk.width=gk.height=128;const g=gk.getContext('2d'),q=g.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,c+'cc');q.addColorStop(.4,c+'44');q.addColorStop(1,c+'00');g.fillStyle=q;g.fillRect(0,0,128,128);
+ return{z,gk,v:0}});
 // Signals: small glowing beads that travel along the copper
-const bg=new T.SphereGeometry(.13,16,12),bm=new T.MeshBasicMaterial({color:new T.Color('#ff4a1c').convertSRGBToLinear(),toneMapped:false}),beads=[];
-const send=(p,k=-1,back)=>{if(beads.length>40)return;const q=back?[...p].reverse():p,o=new T.Mesh(bg,bm);let L=0;const s=q.slice(1).map((b,i)=>{const d=Math.hypot(b[0]-q[i][0],b[1]-q[i][1]);L+=d;return d});pcb.add(o);beads.push({o,q,s,L,d:0,k})};
-const burst=()=>{key.position.y=.2;setTimeout(()=>key.position.y=.3,160);led.forEach((p,i)=>setTimeout(()=>send(p,i),i*110));other.slice(8).forEach((p,i)=>setTimeout(()=>send(p),i*60))};
-const floor=new T.Mesh(new T.PlaneGeometry(60,60),new T.ShadowMaterial({opacity:.13}));floor.rotation.x=-Math.PI/2;floor.position.y=-2.4;floor.receiveShadow=true;scene.add(floor);
-let ry=-.42,rx=0,ty=-.42,tx=0,mx=0,my=0,drag=null,moved=0,vis=true,narrow=false;
-const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setSize(w,h,false);narrow=w<821;cam.aspect=w/h;
+const beads=[];
+const send=(i,k=-1,back)=>{if(beads.length<40)beads.push({i,k,back,d:0})};
+const burst=()=>{led.forEach((p,i)=>setTimeout(()=>send(i,i),i*110));other.slice(8).forEach((p,i)=>setTimeout(()=>send(i+led.length+8),i*60))};
+// Join every fixed part that shares a material, so the board takes a few draw calls and not over a hundred
+{const keep=new Set(),by=new Map();for(const o of[...pcb.children])if(o.isMesh&&o.visible&&!keep.has(o)&&!o.material.map&&!o.material.transparent){const k=o.material.uuid+o.castShadow;by.has(k)||by.set(k,[]);by.get(k).push(o)}
+ for(const L of by.values()){const P=[],N=[];for(const o of L){o.updateMatrix();const g=(o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone()).applyMatrix4(o.matrix);P.push(g.attributes.position.array);N.push(g.attributes.normal.array);pcb.remove(o)}
+  const join=A=>{const f=new Float32Array(A.reduce((n,a)=>n+a.length,0));let i=0;for(const a of A){f.set(a,i);i+=a.length}return f},g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(join(P),3));g.setAttribute('normal',new T.BufferAttribute(join(N),3));
+  const m=new T.Mesh(g,L[0].material);m.castShadow=L[0].castShadow;m.receiveShadow=true;pcb.add(m)}}
+R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;
+const floor=new T.Mesh(new T.PlaneGeometry(34,26),new T.ShadowMaterial({opacity:.13}));floor.rotation.x=-Math.PI/2;floor.position.y=-2.4;floor.receiveShadow=true;scene.add(floor);
+let ty=-.42,tx=0,drag=null,moved=0,vis=true,need=true,ink=1;
+const sg=document.getElementById('sigs'),c2=sg.getContext('2d'),stage=document.getElementById('stage'),v3=new T.Vector3(),best=Math.min(Math.max(devicePixelRatio||1,1.5),2);
+let W=1,H=1,lines=[],spots=[],unit=1,dirty=[];
+const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;W=w;H=h;R.setPixelRatio(best);R.setSize(w,h,false);ink=Math.min(devicePixelRatio||1,1.5);sg.width=w*ink;sg.height=h*ink;c2.setTransform(ink,0,0,ink,0,0);narrow=w<821;cam.aspect=w/h;
  // Put the board right of the words on wide screens, and below them on narrow ones
- const k=2*Math.tan(15*Math.PI/180),dist=narrow?Math.max(16.5/(k*cam.aspect*1.02),11.5/(k*.47)):Math.max(16.5/(k*cam.aspect*.57),33);cam.position.set(0,dist*.76,dist*.65);cam.lookAt(0,0,0);
- cam.setViewOffset(w,h,narrow?0:-w*.2,narrow?-h*.23:-h*.02,w,h);cam.updateProjectionMatrix();paint(0)};
-const paint=dt=>{
- for(let i=beads.length-1;i>=0;i--){const b=beads[i];b.d+=dt*6.5;let d=b.d,j=0;while(j<b.s.length-1&&d>b.s[j])d-=b.s[j++];const f=Math.min(d/b.s[j],1),A=b.q[j],B=b.q[j+1];b.o.position.set(A[0]+(B[0]-A[0])*f,.12,A[1]+(B[1]-A[1])*f);
-  if(b.d>=b.L){pcb.remove(b.o);beads.splice(i,1);if(b.k>=0)bulbs[b.k].v=1}}
- for(const b of bulbs){b.v=Math.max(0,b.v-dt*.8);const v=still?.7:Math.min(1,b.v*1.6);b.m.emissiveIntensity=v*1.5;b.h.material.opacity=v}
- ry+=(ty+mx*.12-ry)*Math.min(1,dt*6||1);rx+=(tx+my*.07-rx)*Math.min(1,dt*6||1);const sc=still?0:Math.min(1,scrollY/cv.clientHeight);pcb.rotation.set(rx+sc*.5,ry+sc*1.3,0);if(!still)pcb.position.y=Math.sin(performance.now()/1400)*.12+sc*3;
- R.render(scene,cam)};
-top_.addEventListener('pointermove',ev=>{const r=cv.getBoundingClientRect();mx=(ev.clientX-r.left)/r.width*2-1;my=(ev.clientY-r.top)/r.height*2-1;
- if(drag){const dx=ev.clientX-drag[0],dy=ev.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);ty+=dx*.007;tx=Math.max(-.5,Math.min(.6,tx+dy*.004));drag=[ev.clientX,ev.clientY]}if(still)paint(0)});
+ const k=2*Math.tan(15*Math.PI/180),dist=narrow?Math.max(16.5/(k*cam.aspect*.9),11.5/(k*.47)):Math.max(16.5/(k*cam.aspect*.58),33);cam.position.set(0,dist*.76,dist*.65);cam.lookAt(0,0,0);
+ cam.setViewOffset(w,h,narrow?0:-w*.2,narrow?-h*.23:-h*.02,w,h);cam.updateProjectionMatrix();render()};
+const at=(x,y,z)=>{v3.set(x,y,z).applyMatrix4(pcb.matrixWorld).project(cam);return[(v3.x+1)/2*W,(1-v3.y)/2*H]};
+const render=()=>{need=false;pcb.rotation.set(tx,ty,0);R.shadowMap.needsUpdate=true;R.render(scene,cam);
+ // Where each track and LED now sits on the screen
+ lines=paths.map(p=>{const q=p.map(a=>at(a[0],.06,a[1])),s=q.slice(1).map((b,i)=>Math.hypot(b[0]-q[i][0],b[1]-q[i][1]));return{q,s,L:s.reduce((a,b)=>a+b,0)}});
+ spots=bulbs.map(b=>at(5.95,.4,b.z));const a=at(-1,0,0),b=at(1,0,0);unit=Math.hypot(a[0]-b[0],a[1]-b[1])/2;if(still)signals(0)};
+const signals=dt=>{
+ for(const d of dirty)c2.clearRect(...d);dirty=[];
+ bulbs.forEach((b,i)=>{b.v=Math.max(0,b.v-dt*.8);const v=still?.6:Math.min(1,b.v*1.6);if(!v)return;const w=unit*3,h=unit*2.6,x=spots[i][0]-w/2,y=spots[i][1]-h/2;c2.globalAlpha=v;c2.drawImage(b.gk,x,y,w,h);dirty.push([x-1,y-1,w+2,h+2])});
+ c2.globalAlpha=1;c2.fillStyle='#ff4a1c';const rad=Math.max(2.4,unit*.13);
+ for(let j=beads.length-1;j>=0;j--){const b=beads[j],l=lines[b.i];b.d+=dt*6.5*unit;if(b.d>=l.L-unit*.45){beads.splice(j,1);if(b.k>=0)bulbs[b.k].v=1;continue}
+  let d=b.back?l.L-b.d:b.d,i=0;while(i<l.s.length-1&&d>l.s[i])d-=l.s[i++];const f=d/l.s[i],A=l.q[i],B=l.q[i+1],x=A[0]+(B[0]-A[0])*f,y=A[1]+(B[1]-A[1])*f;
+  c2.beginPath();c2.arc(x,y,rad,0,7);c2.fill();dirty.push([x-rad-1,y-rad-1,rad*2+2,rad*2+2])}};
 cv.addEventListener('pointerdown',ev=>{drag=[ev.clientX,ev.clientY];moved=0;cv.setPointerCapture(ev.pointerId)});
-cv.addEventListener('pointerup',()=>{if(drag&&moved<8)burst();drag=null});cv.addEventListener('pointercancel',()=>drag=null);
+cv.addEventListener('pointermove',ev=>{if(!drag)return;const dx=ev.clientX-drag[0],dy=ev.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);ty+=dx*.007;tx=Math.max(-.5,Math.min(.6,tx+dy*.004));drag=[ev.clientX,ev.clientY];
+ if(moved>8&&R.getPixelRatio()>.8)R.setPixelRatio(.8);if(!need){need=true;requestAnimationFrame(render)}}); // fewer pixels while it turns, full detail when it stops
+const drop=()=>{drag=null;if(R.getPixelRatio()<best){R.setPixelRatio(best);render()}};
+cv.addEventListener('pointerup',()=>{if(drag&&moved<8)burst();drop()});cv.addEventListener('pointercancel',drop);
 const ro=new ResizeObserver(size);ro.observe(cv);const io=new IntersectionObserver(x=>vis=x[0].isIntersecting);io.observe(cv);size();
-document.fonts?.load('700 20px Archivo').then(()=>{const g=map.image.getContext('2d');g.fillStyle='#fbfaf7';g.fillRect(-6.8,3.98,4.6,.7);g.fillStyle='#141210';g.font='700 .5px Archivo,Arial';g.fillText('Thenul De Mel',-6.6,4.45);map.needsUpdate=true;if(still)paint(0)}).catch(()=>{});
+document.fonts?.load('700 20px Archivo').then(()=>{const g=map.image.getContext('2d');g.fillStyle='#fbfaf7';g.fillRect(-6.8,3.98,4.6,.7);g.fillStyle='#141210';g.font='700 .5px Archivo,Arial';g.fillText('Thenul De Mel',-6.6,4.45);map.needsUpdate=true;render()}).catch(()=>{});
 if(still)return;
-let last=0,next=0,n=0;const loop=t=>{const dt=Math.min((t-last)/1000,.05);last=t;if(vis){if(t>next){next=t+620;send(led[n%4],n%4);send(other[n%other.length],-1,n%2);n++}paint(dt)}requestAnimationFrame(loop)};requestAnimationFrame(loop);
+addEventListener('scroll',()=>{if(vis){const p=Math.min(1,scrollY/H);stage.style.transform=`translate3d(0,${p*60}px,0) rotate(${p*-7}deg) scale(${1-p*.12})`}},{passive:true});
+let last=0,next=0,n=0;const loop=t=>{requestAnimationFrame(loop);if(!vis||t-last<30)return;const dt=Math.min((t-last)/1000,.05);last=t;if(t>next){next=t+620;send(n%4,n%4);send(led.length+n%other.length,-1,n%2);n++}signals(dt)};requestAnimationFrame(loop);
 };
-try{start()}catch(err){cv.remove()}
+try{start()}catch(err){document.getElementById('stage').remove()}
 }
 </script>
 </body>
